@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Squadrats Duo Live",
+  "version": "2.0.1",
+  "description": "Superpose en direct vos squadrats/squadratinhos/yard/yardinho et ceux de votre binôme sur gpx.studio.",
+
+  "permissions": ["storage", "activeTab", "tabs", "alarms", "cookies"],
+
+  "host_permissions": [
+    "https://gpx.studio/*",
+    "https://connect.garmin.com/*",
+    "https://squadrats.com/*",
+    "https://www.squadrats.com/*",
+
+    "https://tiles1.squadrats.com/*",
+    "https://tiles2.squadrats.com/*",
+    "https://mainframe-proxy-01.squadrats.com/*",
+    "https://mainframe-proxy-02.squadrats.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://gpx.studio/*", "https://connect.garmin.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["https://gpx.studio/*", "https://connect.garmin.com/*"]
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Squadrats Duo Live"
+  }
+}

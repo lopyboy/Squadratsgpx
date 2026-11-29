@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>Squadrats Duo Live</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="title-block">
+      <span class="eyebrow">z14 · z17</span>
+      <h1>Squadrats Duo Live</h1>
+    </div>
+    <span class="status-dot" id="statusDot" title="État de la dernière synchro"></span>
+  </header>
+
+  <section class="tokens">
+    <div class="player-block">
+      <label class="field">
+        <span>Nom — Joueur 1</span>
+        <input type="text" id="name1" placeholder="Joueur 1" autocomplete="off" />
+      </label>
+      <label class="field">
+        <span>uid <small id="autoDetectedHint"></small></span>
+        <input type="text" id="uid1" placeholder="détecté automatiquement" autocomplete="off" spellcheck="false" />
+      </label>
+    </div>
+    <div class="player-block">
+      <label class="field">
+        <span>Nom — Joueur 2</span>
+        <input type="text" id="name2" placeholder="Joueur 2" autocomplete="off" />
+      </label>
+      <label class="field">
+        <span>uid (binôme)</span>
+        <input type="text" id="uid2" placeholder="cookie « uid » du binôme" autocomplete="off" spellcheck="false" />
+      </label>
+    </div>
+  </section>
+
+  <section class="colors">
+    <label class="color-field">
+      <input type="color" id="colorIntersection" value="#22c55e" />
+      <span>Commun</span>
+    </label>
+    <label class="color-field">
+      <input type="color" id="colorOnlyA" value="#3b82f6" />
+      <span id="colorLabel1">Joueur 1</span>
+    </label>
+    <label class="color-field">
+      <input type="color" id="colorOnlyB" value="#ef4444" />
+      <span id="colorLabel2">Joueur 2</span>
+    </label>
+  </section>
+
+  <section class="zone">
+    <label class="field field-inline">
+      <span>Centre (lat, lon)</span>
+      <input type="text" id="center" placeholder="48.8566, 2.3522" autocomplete="off" spellcheck="false" />
+    </label>
+    <label class="field field-inline">
+      <span>Rayon (km)</span>
+      <input type="number" id="radius" min="2" max="25" step="1" />
+    </label>
+  </section>
+
+  <button id="useViewBtn" class="secondary-btn">📍 Recaler sur gpx.studio &amp; rafraîchir</button>
+  <button id="refreshBtn" class="primary-btn">Enregistrer &amp; rafraîchir</button>
+
+  <section class="legend" aria-label="Légende des couleurs">
+    <div class="legend-item"><i class="sq" id="swatch-intersection"></i><span id="legend-intersection">Commun</span></div>
+    <div class="legend-item"><i class="sq" id="swatch-onlyA"></i><span id="legend-onlyA">Joueur 1</span></div>
+    <div class="legend-item"><i class="sq" id="swatch-onlyB"></i><span id="legend-onlyB">Joueur 2</span></div>
+  </section>
+  <p class="hint-text">Tracez un itinéraire sur gpx.studio : les cases plus vives montrent les carrés que ça vous ferait gagner (même code couleur).</p>
+
+  <section class="layers">
+    <label class="toggle">
+      <input type="checkbox" id="toggle-squadrats" checked />
+      <span>Squadrats <small>z14</small></span>
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="toggle-squadratinhos" checked />
+      <span>Squadratinhos <small>z17</small></span>
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="toggle-yard" checked />
+      <span>Yard <small>z14</small></span>
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="toggle-yardinho" checked />
+      <span>Yardinho <small>z17</small></span>
+    </label>
+  </section>
+
+  <section class="counts" id="counts">
+    <div class="count-row"><span class="count-label">Squadrats</span><span class="count-value" id="count-squadrats">–</span></div>
+    <div class="count-row"><span class="count-label">Squadratinhos</span><span class="count-value" id="count-squadratinhos">–</span></div>
+    <div class="count-row"><span class="count-label">Yard</span><span class="count-value" id="count-yard">–</span></div>
+    <div class="count-row"><span class="count-label">Yardinho</span><span class="count-value" id="count-yardinho">–</span></div>
+  </section>
+
+  <footer id="lastSync">Jamais synchronisé</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

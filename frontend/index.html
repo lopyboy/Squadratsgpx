@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>SquadGPX — Agrandis ton yardinho ou ton ubersquadratinho</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <a class="skip" href="#form">Aller au formulaire</a>
+
+  <header class="top">
+    <div>
+      <h1>SquadGPX</h1>
+      <p class="tagline">Des trajets de course qui font grandir ton Squadrats</p>
+    </div>
+    <button id="settingsBtn" class="icon-btn" type="button" aria-label="Réglages du compte Squadrats">⚙</button>
+  </header>
+
+  <main>
+    <!-- Connexion au compte (affichée tant qu'aucun uid n'est enregistré) -->
+    <section id="settingsPanel" class="card hidden" aria-labelledby="settingsTitle">
+      <h2 id="settingsTitle">Ton compte Squadrats</h2>
+      <p class="hint">Une seule fois : l'appli a besoin de ton identifiant <code>uid</code> pour lire tes cases.</p>
+      <ol class="how">
+        <li>Connecte-toi sur <strong>squadrats.com</strong> dans ton navigateur.</li>
+        <li>Appuie sur <kbd>F12</kbd>, onglet <strong>Application</strong> (Chrome/Edge) ou <strong>Stockage</strong> (Firefox).</li>
+        <li><strong>Cookies</strong> → <strong>squadrats.com</strong> → copie la valeur de <code>uid</code>.</li>
+      </ol>
+      <label class="field">
+        <span>uid Squadrats</span>
+        <input type="text" id="uidInput" placeholder="colle ici ton uid" autocomplete="off" spellcheck="false" />
+      </label>
+      <div class="row">
+        <button id="verifyUidBtn" class="btn" type="button">Vérifier et enregistrer</button>
+        <span id="uidStatus" class="status" role="status"></span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="formTitle">
+      <h2 id="formTitle" class="sr-only">Planifier une course</h2>
+
+      <div class="tabs" role="tablist" aria-label="Objectif">
+        <button role="tab" id="tab-yardinho" aria-selected="true" aria-controls="form" data-mode="yardinho" type="button">
+          <span class="tab-emoji" aria-hidden="true">🟧</span> Yardinho
+        </button>
+        <button role="tab" id="tab-uber" aria-selected="false" aria-controls="form" data-mode="uber" type="button">
+          <span class="tab-emoji" aria-hidden="true">🟦</span> Ubersquadratinho
+        </button>
+      </div>
+      <p id="modeHint" class="hint"></p>
+
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="addressInput">D'où pars-tu ?</label>
+          <div class="row">
+            <input type="text" id="addressInput" placeholder="Adresse ou ville" autocomplete="street-address" />
+            <button type="button" id="useLocationBtn" class="btn btn-ghost">📍 Ma position</button>
+          </div>
+          <span id="locationStatus" class="status" role="status"></span>
+        </div>
+
+        <div class="field">
+          <label for="kmInput"><span id="kmLabel">Distance maximale (km)</span></label>
+          <div class="chips" role="group" aria-label="Distances rapides">
+            <button type="button" class="chip" data-km="5">5</button>
+            <button type="button" class="chip" data-km="8">8</button>
+            <button type="button" class="chip" data-km="10">10</button>
+            <button type="button" class="chip" data-km="15">15</button>
+            <button type="button" class="chip" data-km="21">21</button>
+          </div>
+          <input type="number" id="kmInput" inputmode="decimal" min="1" max="60" step="0.5" value="10" />
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="noBack" />
+          <span>Aucun aller-retour <small>(ne pas repasser par les mêmes rues)</small></span>
+        </label>
+
+        <div id="yardinhoOnly">
+          <label class="check">
+            <input type="checkbox" id="exactKm" />
+            <span>Je veux exactement cette distance (un seul trajet)</span>
+          </label>
+        </div>
+
+        <div id="uberOnly" class="hidden">
+          <div class="field">
+            <label for="uberInput">Ton ubersquadratinho actuel <small>(facultatif)</small></label>
+            <input type="number" id="uberInput" inputmode="numeric" min="1" max="200" step="1" placeholder="ex. 12 pour 12×12" />
+            <span class="hint">À remplir si ton plus grand carré est loin d'ici (tu le vois dans tes stats Squadrats). Sinon on utilise le plus grand carré trouvé autour de ton départ.</span>
+          </div>
+        </div>
+
+        <details class="adv">
+          <summary>Options</summary>
+          <div class="field">
+            <label for="paceInput">Allure (min/km)</label>
+            <input type="text" id="paceInput" inputmode="numeric" placeholder="5:30" value="5:30" autocomplete="off" />
+          </div>
+          <div id="driveField" class="field">
+            <label for="driveInput">Trajet voiture max, aller (min)</label>
+            <input type="number" id="driveInput" inputmode="numeric" min="0" max="60" step="1" value="0" />
+            <span class="hint">0 = je pars à pied d'ici. Sinon l'appli peut te proposer un autre point de départ si ça agrandit nettement le yardinho.</span>
+          </div>
+        </details>
+
+        <button type="submit" id="goBtn" class="btn btn-primary">Trouver mes meilleurs trajets</button>
+      </form>
+      <div id="progress" class="progress hidden" role="status" aria-live="polite"></div>
+      <div id="errorBox" class="error hidden" role="alert"></div>
+    </section>
+
+    <section id="results" class="hidden" aria-label="Résultats">
+      <h2 id="resultsTitle">Propositions</h2>
+      <ul id="options" class="options"></ul>
+      <div class="map-wrap">
+        <div id="map" role="img" aria-label="Carte du trajet sélectionné"></div>
+        <div id="legend" class="legend"></div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Données : ton compte Squadrats · Routage : Valhalla / OpenStreetMap. Les trajets sont des suggestions : vérifie toujours qu'ils sont praticables et sûrs.</p>
+    </footer>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
